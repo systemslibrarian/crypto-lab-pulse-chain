@@ -55,18 +55,18 @@ export async function mountProperties(host: HTMLElement): Promise<void> {
     ],
     [
       'uniqueness',
-      'Uniqueness (bias resistance)',
+      'Signature output uniqueness',
       cell('uniqueness', 'nist', 'fails', 'NIST chooses localRandomValue. The precommitment stops it changing its mind later, not choosing what to commit to, or skipping a pulse.', 'act4'),
-      cell('uniqueness', 'drand', 'holds', 'One valid BLS signature per key and round, so every quorum yields the same randomness.', 'act6'),
+      cell('uniqueness', 'drand', 'holds', 'The same group key and exact signed message yield the same signature and randomness for every quorum. Early signing and withholding are still possible.', 'act6'),
     ],
     [
       'verifiability',
       'Public verifiability',
       sig.ok
         ? cell('verifiability', 'nist', 'holds', 'Hash chain plus an RSA signature that verifies against the published certificate.', 'act4')
-        : cell('verifiability', 'nist', 'partial', `Hashes and links verify (Acts 1–3). The newest pinned pulse’s signature cannot be checked: ${sig.detail}.`, 'finding'),
+        : cell('verifiability', 'nist', 'partial', `Hashes and links verify (Acts 1–3). The newest pinned pulse’s signature fails under its named certificate: ${sig.detail}.`, 'finding'),
       drandOk
-        ? cell('verifiability', 'drand', 'holds', 'Anyone holding the group public key checks a round with one pairing equation.', 'act5')
+        ? cell('verifiability', 'drand', 'holds', 'Anyone with the trusted group public key can check a round signature with one pairing equation.', 'act5')
         : cell('verifiability', 'drand', 'fails', 'The pinned round did not verify.', 'act5'),
     ],
     [

@@ -36,8 +36,8 @@ export function mountIntro(host: HTMLElement): void {
     ),
     glossary([
       ['Pulse / round', 'One published output: NIST emits a pulse every 60 seconds; drand’s quicknet emits a round every 3 seconds, its default chain every 30.'],
-      ['Hash chain', 'Each pulse contains the hash of the one before it, so changing an old pulse changes every pulse after it.'],
-      ['Precommitment', 'Publishing the hash of a secret now and revealing the secret later. Nobody can see the value early, and the publisher can no longer change it.'],
+      ['Hash chain', 'Each pulse links to the previous pulse’s output hash. Check those links against an independently trusted anchor to detect changes.'],
+      ['Precommitment', 'The operator chooses the next pulse’s local random input and publishes its hash before revealing the input. The hash binds that input. The complete output also depends on the other fields and signature.'],
       ['Threshold signature', 'A signature that needs any t of n key-share holders to cooperate. Fewer than t learn nothing and can produce nothing.'],
       ['Pairing', 'A map on the BLS12-381 curve that lets anyone check a BLS signature with one equation, using only the public key.'],
     ]),

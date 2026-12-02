@@ -124,7 +124,7 @@ export function mountAct1(host: HTMLElement): void {
             'fail',
             'MISMATCH',
             tampered
-              ? 'One flipped bit in localRandomValue changes every bit of the hash.'
+              ? 'One flipped bit in localRandomValue produces a different SHA-512 digest in this example.'
               : 'With 8-byte length prefixes the bytes differ, so the hash does too. The draft text does not describe what NIST deployed.',
             r.code,
           ),

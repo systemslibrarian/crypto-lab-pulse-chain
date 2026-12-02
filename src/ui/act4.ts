@@ -11,7 +11,7 @@
  *
  *  2. A real, dated finding. The pinned October samples after the September key rotation carry
  *     4096-bit signatures while naming a certificate with a 2048-bit key, so
- *     their origin cannot be checked at all — while every hash still passes.
+ *     verification under the named certificate fails while every hash still passes.
  */
 import { abbrev, toHex } from '../core/bytes'
 import { parseCertificate } from '../core/der'
@@ -29,7 +29,7 @@ import { radios, verdictEl } from './verdict'
 
 /** The negative claim, verbatim. Asserted by e2e/claims.spec.ts. */
 export const NEGATIVE_CLAIM =
-  'Passing every check does not show this value was unpredictable to NIST. The beacon engine generated localRandomValue and published a commitment to it one pulse earlier, so it held the value before anyone else could see it. These checks prove integrity and origin, not that the operator did not know or choose the output.'
+  'The beacon engine held this pulse’s localRandomValue before publishing its commitment one pulse earlier. The commitment binds that input. It cannot tell us when the engine knew the complete outputValue, which also depends on the other fields and signature.'
 
 type Key = 'signed' | 'rotation' | 'latest'
 const CASES: Record<Key, { text: string; pulse: Pulse; prev: Pulse }> = {
@@ -94,7 +94,7 @@ export function mountAct4(host: HTMLElement): void {
         el(
           'div',
           { class: 'fixture', 'data-fixture': 'operator-knows' },
-          verdictEl('a4-headline', 'warn', 'VERIFIED — AND KNOWN TO THE OPERATOR FIRST'),
+          verdictEl('a4-headline', 'warn', 'VERIFIED — NIST ALREADY HELD THE LOCAL INPUT'),
           el(
             'ol',
             { class: 'timeline' },
@@ -110,7 +110,7 @@ export function mountAct4(host: HTMLElement): void {
         verdictEl(
           'a4-headline',
           'fail',
-          own.ok && cid?.ok && pc.ok ? 'HASHES CHECK — ORIGIN CANNOT BE CHECKED' : 'PULSE CHECKS FAILED',
+          own.ok && cid?.ok && pc.ok ? 'HASHES CHECK — NAMED CERTIFICATE FAILS' : 'PULSE CHECKS FAILED',
           `Review the individual checks above. Signature result: ${sig.detail}.`,
           sig.code ?? own.code ?? cid?.code ?? pc.code,
         ),
@@ -136,7 +136,7 @@ export function mountAct4(host: HTMLElement): void {
                   : verdictEl('a4-recover', 'fail', 'Does not open', 'the recovered block is not a PKCS #1 v1.5 encoding of this digest.'),
               )
             : el('p', {}, `The signature, read as a number, is larger than this certificate’s ${cert.modulusBits}-bit modulus, so it cannot even be opened with this key.`),
-          el('p', { class: 'muted' }, 'The lab checks the certificate’s hash against certificateId. It does not validate the certificate’s own signature or its chain to a certificate authority.'),
+          el('p', { class: 'muted' }, 'The lab verifies against a pinned key and checks the certificate hash against certificateId. Identifying the signer requires trusting the key’s association with NIST. The lab does not validate a certificate chain.'),
         ),
       )
     }

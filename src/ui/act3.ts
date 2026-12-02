@@ -15,7 +15,7 @@ export function mountAct3(host: HTMLElement): void {
   const sec = panel(
     'act3',
     'Act 3 · Skip from a month ago to now',
-    'Besides previous, every pulse also carries the outputValue of the first pulse of its hour, day, month and year. Those links let a short path connect any old pulse to a new one.',
+    'The hour, day, month and year fields point to the first published pulse in those UTC periods of the previous pulse. At a rollover or after a gap, those periods can differ from the current pulse’s. The links let this short path connect an older pulse to a newer one.',
   )
   sec.setAttribute('data-act', '3')
   const { wrap, select } = labelledSelect('a3-drop', 'Remove one pulse from the path', [
@@ -47,7 +47,7 @@ export function mountAct3(host: HTMLElement): void {
     })
     out.append(
       statRow(
-        stat('Pulses between target and anchor', (span + 1).toLocaleString('en-US')),
+        stat('Pulses including target and anchor', (span + 1).toLocaleString('en-US')),
         stat('Pulses this path checks', String(path.length), 'ok'),
         stat('Hops by day / hour / previous', ['day', 'hour', 'previous'].map((t) => r.hops.filter((h) => h.via === t).length).join(' / ')),
       ),
@@ -64,7 +64,7 @@ export function mountAct3(host: HTMLElement): void {
       !endpointsMatch || !selfHashes.every(check => check.ok)
         ? verdictEl('a3-skiplist', 'fail', 'PATH NOT VERIFIED', 'The path must include the target and anchor, and every pulse must match its own output hash.')
         : r.ok
-        ? verdictEl('a3-skiplist', 'pass', 'PATH VERIFIES', `Each of the ${r.hops.length} hops is carried by a linking field (Algorithm 6). Trusting the anchor now vouches for the target.`)
+        ? verdictEl('a3-skiplist', 'pass', 'PATH VERIFIES', `Each of the ${r.hops.length} hops is carried by a linking field (Algorithm 6). This establishes consistency with the anchor. Establish the anchor’s authenticity independently before relying on the target.`)
         : verdictEl(
             'a3-skiplist',
             'fail',
@@ -81,7 +81,7 @@ export function mountAct3(host: HTMLElement): void {
     expert(
       'How the path was built, and what it does not prove',
       el('p', {}, 'Starting from the anchor, the lab followed whichever of the anchor’s five links (previous, hour, day, month, year) lands nearest the target without passing it, fetching each pulse by the URI the link names. NISTIR 8213 Algorithm 5 builds the same kind of path forward from the target; Table 7 expects about 60 pulses for a month.'),
-      el('p', {}, 'Algorithm 6 only checks the links. It does not check that each pulse hashes to its own outputValue, so the lab shows that as a separate column. A path also proves consistency, not authorship: it says the target and the anchor are on one chain, and the anchor’s signature (Act 4) is what says whose chain it is.'),
+      el('p', {}, 'Algorithm 6 only checks the links. It does not check that each pulse hashes to its own outputValue, so the lab shows that as a separate column. A path establishes consistency relative to its anchor. Authenticate the anchor independently, for example by checking its signature with a verification key you already trust for that beacon. This table checks links and self-hashes.'),
     ),
   )
   host.appendChild(sec)

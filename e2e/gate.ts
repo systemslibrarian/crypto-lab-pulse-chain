@@ -263,7 +263,7 @@ export async function boot(page: Page, theme: 'dark'): Promise<void> {
   await expect(page.locator('[data-check="a1-output"]')).toContainText('MATCH');
   await expect(page.locator('[data-check="a2-chain"]')).toContainText('INTACT');
   await expect(page.locator('[data-check="a3-skiplist"]')).toContainText('PATH VERIFIES');
-  await expect(page.locator('[data-check="a4-headline"]')).toContainText('VERIFIED — AND KNOWN TO THE OPERATOR FIRST');
+  await expect(page.locator('[data-check="a4-headline"]')).toContainText('VERIFIED — NIST ALREADY HELD THE LOCAL INPUT');
   await expect(page.locator('[data-check="a5-pairing"]')).toContainText('VALID ROUND');
   await expect(page.locator('[data-check="a6-group"]')).toContainText('VALID GROUP SIGNATURE');
   await expect(page.locator('td[data-property]')).toHaveCount(10);
@@ -787,11 +787,11 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('[data-check="a4-recover"]')).toContainText('Opens correctly');
   await scanAt('Act 4: signed pulse, signature opened by hand');
   await page.locator('label[for="a4-pulse-latest"]').click();
-  await expect(page.locator('[data-check="a4-headline"]')).toContainText('ORIGIN CANNOT BE CHECKED');
+  await expect(page.locator('[data-check="a4-headline"]')).toContainText('NAMED CERTIFICATE FAILS');
   await openDetails(page, '#act4', 'Open the signature by hand');
-  await scanAt('Act 4: newest pulse — signature cannot be checked');
+  await scanAt('Act 4: newest pulse — named certificate fails');
   await page.locator('label[for="a4-pulse-rotation"]').click();
-  await expect(page.locator('[data-check="a4-headline"]')).toContainText('ORIGIN CANNOT BE CHECKED');
+  await expect(page.locator('[data-check="a4-headline"]')).toContainText('NAMED CERTIFICATE FAILS');
   await scanAt('Act 4: rotation pulse, status 6');
 
   // ── Act 5 ───────────────────────────────────────────────────────────────

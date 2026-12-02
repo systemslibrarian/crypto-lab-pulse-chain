@@ -4,7 +4,7 @@
  *   1. VERIFY  a real NIST pulse: five real checks, all green.
  *   2. BREAK   it: one flipped bit, and the checks that depend on it fail.
  *   3. PUNCHLINE: the untouched pulse again — everything passes, and NIST
- *              still held the value a pulse before anyone else.
+ *              held the local input at the previous pulse.
  *   4. CONTRAST: a threshold signer set, where every quorum yields the same
  *              bytes and too few signers yield nothing.
  *
@@ -186,7 +186,7 @@ export function mountGuided(host: HTMLElement): void {
         'Now suppose you run a public lottery worth $10 million, and the winner is drawn from this pulse. The beacon operator must not be able to influence it.',
       ),
       choice('Does signature verification alone settle that?', [
-        ['Yes', 'Let’s look at when NIST had this value.'],
+        ['Yes', 'Let’s look at what NIST already held.'],
         ['No', 'Right — let’s see exactly why.'],
       ], () => reveal()),
     )
@@ -198,7 +198,7 @@ export function mountGuided(host: HTMLElement): void {
         { class: 'climax', 'data-fixture': 'guided-operator-knows' },
         verdictEl('g-climax', all ? 'warn' : 'fail', all ? 'VERIFIED' : 'NOT VERIFIED'),
         el('p', { class: 'climax-arrow', 'aria-hidden': 'true', text: '↓' }),
-        el('p', { class: 'climax-line', 'data-claim': 'g-knew', text: 'But NIST already knew the secret value.' }),
+        el('p', { class: 'climax-line', 'data-claim': 'g-knew', text: 'NIST already held the local random input.' }),
         el(
           'ol',
           { class: 'timeline gtimeline' },
@@ -220,7 +220,7 @@ export function mountGuided(host: HTMLElement): void {
         el(
           'p',
           {},
-          'Verification answered a different question. It proved the record was not altered and that NIST’s key signed it. It did not prove the signer lacked advance knowledge — and no check could have raised that, because nothing was wrong with the bytes.',
+          'The checks show that the record matches the pinned evidence and verifies under the pinned key. The earlier commitment tells us about the local input. It cannot tell us when the operator knew the complete output.',
         ),
         button('What if no single operator holds the key?', () => {
           ;(climax.querySelector('button') as HTMLButtonElement).disabled = true
@@ -314,9 +314,9 @@ export function mountGuided(host: HTMLElement): void {
           el(
             'ol',
             {},
-            el('li', {}, 'A signature can prove who published a value.'),
-            el('li', {}, 'A hash chain can prove the history wasn’t rewritten.'),
-            el('li', {}, 'Neither proves that the publisher didn’t know the value first.'),
+            el('li', {}, 'A signature identifies the signer when you trust the verification key’s association with that signer.'),
+            el('li', {}, 'A hash chain checks history against an independently trusted anchor.'),
+            el('li', {}, 'These checks cannot tell you when the operator knew the complete output.'),
             el('li', {}, 'Threshold cryptography changes who must be trusted. It does not remove trust: enough colluding operators could still sign early.'),
           ),
           el('p', {}, el('a', { href: '#properties', text: 'See both beacons compared property by property' }), ', or ', el('a', { href: '#act1', text: 'start the six acts' }), ' for every byte.'),

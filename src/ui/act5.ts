@@ -18,7 +18,7 @@ export function mountAct5(host: HTMLElement): void {
   const sec = panel(
     'act5',
     'Act 5 · Verify a drand round',
-    'drand’s League of Entropy signs each round number with a key no single member holds. One pairing check against the group’s public key tells you the round is genuine.',
+    'drand’s League of Entropy uses threshold signing. The pairing checks the signature on the exact round message under the pinned group key. Treat that check as evidence of origin when you trust the key for this chain.',
   )
   sec.setAttribute('data-act', '5')
   let chain: ChainKey = 'default'
@@ -103,20 +103,21 @@ export function mountAct5(host: HTMLElement): void {
           : verdictEl('a5-randomness', 'fail', 'RANDOMNESS DIFFERS', '', 'RANDOMNESS_MISMATCH'),
       )
     }
-    if (chained && idx > 0 && rounds[idx - 1]!.round === r.round - 1) {
-      const ok = r.previous_signature === rounds[idx - 1]!.signature
-      out.append(
-        ok
-          ? verdictEl('a5-continuity', 'pass', 'CHAINED', `round ${r.round}’s previous_signature is round ${r.round - 1}’s signature.`)
-          : verdictEl('a5-continuity', 'fail', 'CHAIN BROKEN', '', 'CHAIN_BROKEN'),
-      )
+    if (chained && !c.ok) {
+      out.append(verdictEl('a5-continuity', 'warn', 'LINK UNVERIFIED', 'The selected round message failed its signature check.'))
     } else if (chained && r.round === 1) {
-      const ok = r.previous_signature === info.genesis_seed
-      out.append(
-        ok
-          ? verdictEl('a5-continuity', 'pass', 'ANCHORED AT GENESIS', 'round 1’s previous_signature is the chain’s published genesis seed.')
-          : verdictEl('a5-continuity', 'fail', 'NOT ANCHORED', '', 'CHAIN_BROKEN'),
-      )
+      out.append(prev === info.genesis_seed
+        ? verdictEl('a5-continuity', 'pass', 'ANCHORED AT GENESIS', 'Round 1 links to the pinned genesis seed.')
+        : verdictEl('a5-continuity', 'fail', 'NOT ANCHORED', '', 'CHAIN_BROKEN'))
+    } else if (chained) {
+      const predecessor = rounds[idx - 1]
+      if (predecessor?.round !== r.round - 1) {
+        out.append(verdictEl('a5-continuity', 'warn', 'PREDECESSOR MISSING', `Round ${r.round - 1} is outside this snapshot. The signature check alone does not establish a link to genesis.`))
+      } else {
+        out.append(prev === predecessor.signature
+          ? verdictEl('a5-continuity', 'pass', 'LOCAL LINK MATCHES', `The previous signature matches pinned round ${predecessor.round}. This check covers one link.`)
+          : verdictEl('a5-continuity', 'fail', 'CHAIN BROKEN', '', 'CHAIN_BROKEN'))
+      }
     }
   }
 
@@ -136,7 +137,7 @@ export function mountAct5(host: HTMLElement): void {
     out,
     expert(
       'Chained vs unchained, and where these rounds came from',
-      el('p', {}, 'The default chain signs the previous signature together with the round number, so rounds form a chain back to a genesis seed. quicknet signs only the round number, so the message a future round will sign is known in advance and one can encrypt to that round’s not-yet-existing signature. That is what makes timelock encryption possible (see crypto-lab-beacon-lock). The signature itself stays unpredictable until a threshold signs. Both are unique: one valid signature per round.'),
+      el('p', {}, 'The default chain signs the previous signature together with the round number. This snapshot can compare round 1 with the genesis seed and check the links between consecutive pinned rounds. It omits the intervening rounds needed to link the recent sample back to genesis. quicknet signs only the round number, so the message a future round will sign is known in advance and one can encrypt to that round’s not-yet-existing signature. That is what makes timelock encryption possible (see crypto-lab-beacon-lock). The signature itself stays unpredictable until a threshold signs. For either scheme, BLS gives one signature for a fixed group key and exact signed message.'),
       el('p', {}, `Rounds were captured from api.drand.sh on ${DRAND.fetchedAt.slice(0, 10)}. The v2 API omits randomness, so each round also keeps the value the v1 endpoint published, to compare against.`),
     ),
   )

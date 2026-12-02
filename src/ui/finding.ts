@@ -62,6 +62,9 @@ export async function mountFinding(host: HTMLElement): Promise<void> {
         ? 'Origin verifies against the certificate the pulse names.'
         : 'Origin cannot be verified against the certificate the pulse names. That is a statement about what a verifier can check, not a claim that the beacon is compromised.',
     ),
+    el('p', {}, 'In its ',
+      el('a', { href: 'https://csrc.nist.gov/projects/interoperable-randomness-beacons/beacon-20', text: 'October 23, 2026 notice' }),
+      ', NIST identified an incorrect certificate reference for Chain 2 pulses 1,925,734–1,996,050 inclusive. NIST says their signatures verify under the certificate introduced at pulse 1,996,051. The check above uses the certificate originally named in the pinned pulse.'),
     el('p', {}, 'On November 24, 2026, the signature on ',
       el('a', { href: 'https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2042187', text: 'NIST pulse #2042187' }),
       ' verified using its named 4096-bit RSA key. The table above uses the October snapshot.'),

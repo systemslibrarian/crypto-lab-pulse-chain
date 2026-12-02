@@ -156,11 +156,11 @@ export function mountAct6(host: HTMLElement): void {
     el(
       'p',
       { class: 'honesty' },
-      'Simplified: a trusted dealer created these shares and briefly knew the whole key. drand uses distributed key generation, so no one ever holds it (see crypto-lab-dkg-gate). Combining and verifying work exactly the same either way.',
+      'Simplified: a trusted dealer created these shares and briefly knew the whole key. drand uses distributed key generation so each participant receives a share without a dealer assembling the private key (see crypto-lab-dkg-gate). Combining and verifying use the same threshold-signature arithmetic.',
     ),
     expert(
       'Why every quorum agrees',
-      el('p', {}, 'Each share is a point on one secret polynomial f of degree 2, and f(0) is the group secret. Lagrange interpolation at zero, applied to the partial signatures σᵢ = f(i)·H(m), gives f(0)·H(m) from any three. A BLS signature is deterministic, so that value is the only valid signature for this round. Which signers responded cannot change it, and neither can the signers themselves, short of three of them colluding to sign early.'),
+      el('p', {}, 'Each share is a point on one secret polynomial f of degree 2, and f(0) is the group secret. Lagrange interpolation at zero, applied to the partial signatures σᵢ = f(i)·H(m), gives f(0)·H(m) from any three. BLS gives the same signature for the same group key and exact signed message. A quorum can compute it early or withhold it. Those choices affect predictability or liveness while the signature stays the same.'),
     ),
   )
   host.appendChild(sec)

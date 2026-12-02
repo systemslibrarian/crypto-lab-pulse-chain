@@ -123,7 +123,7 @@ test.describe('Act 1 — the recomputed outputValue', () => {
     const btn = page.locator('#act1').getByRole('button', { name: 'Flip one bit of localRandomValue' })
     await btn.click()
     await expect(verdictOf(page, 'a1-output')).toHaveAttribute('data-verdict', 'fail')
-    await expect(verdictOf(page, 'a1-output')).toContainText('One flipped bit')
+    await expect(verdictOf(page, 'a1-output')).toContainText('produces a different SHA-512 digest in this example')
     const p = structuredClone(NIST.recent.at(-1))
     const b = Buffer.from(p.localRandomValue, 'hex'); b[0] ^= 1; p.localRandomValue = b.toString('hex').toUpperCase()
     expect(await page.locator('[data-claim="a1-computed"]').textContent()).toBe(nistOutput(p))
@@ -194,7 +194,7 @@ test.describe('Act 3 — skiplist', () => {
       const vals = path[i].listValues.map((l: any) => l.value)
       expect(vals).toContain(path[i - 1].outputValue)
     }
-    await expect(page.locator('#act3 .stat', { hasText: 'between target and anchor' })).toContainText(
+    await expect(page.locator('#act3 .stat', { hasText: 'including target and anchor' })).toContainText(
       (NIST.skiplist.anchor - NIST.skiplist.target + 1).toLocaleString('en-US'),
     )
     await expect(verdictOf(page, 'a3-skiplist')).toHaveAttribute('data-verdict', 'pass')
@@ -228,11 +228,11 @@ test.describe('Act 4 — the negative claim (§4.1d)', () => {
     expect(createHash('sha512').update(cert.raw).digest('hex')).toBe(p.certificateId)
     expect(nodeVerify('sha512', signedBytes(p), cert.publicKey, Buffer.from(p.signatureValue, 'hex'))).toBe(true)
     // 3. The limitation is on screen, in this state, inside the fixture.
-    await expect(verdictOf(page, 'a4-headline')).toHaveText(/VERIFIED — AND KNOWN TO THE OPERATOR FIRST/)
+    await expect(verdictOf(page, 'a4-headline')).toHaveText(/VERIFIED — NIST ALREADY HELD THE LOCAL INPUT/)
     await expect(verdictOf(page, 'a4-headline')).toHaveAttribute('data-verdict', 'warn')
     const claim = fixture.locator('[data-claim="negative-claim"]')
     await expect(claim).toBeVisible()
-    await expect(claim).toContainText('does not show this value was unpredictable to NIST')
+    await expect(claim).toContainText('cannot tell us when the engine knew the complete outputValue')
     // The timeline's commitment is real: SHA-512(localRandomValue) is the previous pulse's precommitmentValue.
     const prev = NIST.preRotation.at(-2)
     expect(createHash('sha512').update(Buffer.from(p.localRandomValue, 'hex')).digest('hex').toUpperCase()).toBe(prev.precommitmentValue)
@@ -241,7 +241,7 @@ test.describe('Act 4 — the negative claim (§4.1d)', () => {
 
   test('the newest pulse: hashes pass, origin fails with SIG_SIZE_MISMATCH, and no negative-claim fixture', async ({ page }) => {
     await page.locator('label[for="a4-pulse-latest"]').click()
-    await expect(verdictOf(page, 'a4-headline')).toContainText('ORIGIN CANNOT BE CHECKED')
+    await expect(verdictOf(page, 'a4-headline')).toContainText('NAMED CERTIFICATE FAILS')
     await expect(verdictOf(page, 'a4-sig')).toHaveAttribute('data-code', 'SIG_SIZE_MISMATCH')
     await expect(verdictOf(page, 'a4-output')).toHaveAttribute('data-verdict', 'pass')
     await expect(verdictOf(page, 'a4-certid')).toHaveAttribute('data-verdict', 'pass')
@@ -283,9 +283,19 @@ test.describe('Act 5 — drand', () => {
     await roundBtn.click()
     await expect(verdictOf(page, 'a5-pairing')).toHaveAttribute('data-code', 'PAIRING_MISMATCH')
     await expect(page.locator('[data-check="a5-randomness"]')).toHaveCount(0)
+    await expect(verdictOf(page, 'a5-continuity')).toHaveAttribute('data-verdict', 'warn')
     await roundBtn.click()
+    await expect(verdictOf(page, 'a5-continuity')).toContainText('LOCAL LINK MATCHES')
     await page.locator('#act5').getByRole('button', { name: 'Use the wrong previous signature' }).click()
     await expect(verdictOf(page, 'a5-pairing')).toHaveAttribute('data-code', 'PAIRING_MISMATCH')
+    await expect(verdictOf(page, 'a5-continuity')).toContainText('LINK UNVERIFIED')
+  })
+
+  test('the first recent round verifies without evidence of a predecessor link', async ({ page }) => {
+    await page.locator('#a5-round').selectOption(String(DRAND.default.recentRounds[0].round))
+    await expect(verdictOf(page, 'a5-pairing')).toHaveAttribute('data-verdict', 'pass')
+    await expect(verdictOf(page, 'a5-continuity')).toHaveAttribute('data-verdict', 'warn')
+    await expect(verdictOf(page, 'a5-continuity')).toContainText('PREDECESSOR MISSING')
   })
 
   test('round 1 is anchored at the genesis seed the chain info publishes', async ({ page }) => {
@@ -417,7 +427,7 @@ test.describe('Guided experiment', () => {
     await expect(page.locator('#guided-3 [data-verdict="fail"]')).toHaveCount(0)
     await expect(fx.locator('[data-check="g-climax"]')).toHaveAttribute('data-verdict', 'warn')
     // The limitation, visible, in this state.
-    await expect(fx.locator('[data-claim="g-knew"]')).toContainText('NIST already knew the secret value')
+    await expect(fx.locator('[data-claim="g-knew"]')).toContainText('NIST already held the local random input')
     await expect(fx.locator('[data-claim="g-lesson"]')).toHaveText('Nothing failed. That is the lesson.')
     // The timeline is the fixtures' own: commitment published one pulse before the reveal.
     const p = NIST.preRotation.at(-1), prev = NIST.preRotation.at(-2)
@@ -446,7 +456,7 @@ test.describe('Guided experiment', () => {
     expect(sigs).toHaveLength(2)
     expect(new Set(sigs).size).toBe(1)
     await expect(page.locator('[data-claim="g-same"]')).toContainText('2 different quorums, one signature')
-    await expect(page.locator('.gfinal')).toContainText('Neither proves that the publisher didn’t know the value first.')
+    await expect(page.locator('.gfinal')).toContainText('These checks cannot tell you when the operator knew the complete output.')
   })
 })
 
