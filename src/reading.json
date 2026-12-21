@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Beacon format draft",
+    "citation": "John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019.",
+    "doi": "10.6028/NIST.IR.8213-draft",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "note": "Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes."
+  },
+  {
+    "label": "SHA-256 and SHA-512",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the SHA-256 and SHA-512 digests used by the beacon checks."
+  },
+  {
+    "label": "RSA signature encoding",
+    "citation": "K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016.",
+    "doi": "10.17487/RFC8017",
+    "catalogId": "CL18904",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier."
+  },
+  {
+    "label": "drand hash-to-curve",
+    "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023.",
+    "doi": "10.17487/RFC9380",
+    "catalogId": "CL18903",
+    "checkedUtc": "2026-12-21",
+    "note": "Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately."
+  }
+]

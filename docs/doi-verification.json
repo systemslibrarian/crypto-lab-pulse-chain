@@ -1,0 +1,90 @@
+{
+  "checkedUtc": "2026-12-21",
+  "scope": "Bibliographic DOI, edition and attribution checks for beacon format and signature/hash verification references. No change to cryptographic code, existing live findings or rollout acceptance states.",
+  "records": [
+    {
+      "catalogId": null,
+      "catalogIdentityStatus": "unresolved",
+      "doi": "10.6028/NIST.IR.8213-draft",
+      "crossrefDoi": "10.6028/nist.ir.8213-draft",
+      "title": "A Reference for Randomness Beacons: Format and Protocol Version 2",
+      "authors": [
+        "John Kelsey",
+        "Luís T. A. N. Brandão",
+        "Rene Peralta",
+        "Harold Booth"
+      ],
+      "year": 2019,
+      "officialDate": "May 2019",
+      "status": "Initial public draft",
+      "publisher": "National Institute of Standards and Technology",
+      "numberOfPdfPages": 86,
+      "officialSource": "https://csrc.nist.gov/pubs/ir/8213/ipd",
+      "officialPdf": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8213-draft.pdf",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.IR.8213-draft",
+      "crossrefMetadata": {
+        "title": "Randomness Beacon Format 2.0",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "date": "2019-04-29"
+      },
+      "editionNote": "Visible title, complete byline and May 2019 date follow the official NIST landing page and PDF. Crossref has a shorter title, corporate author and April 29 date; both versions are retained here. This check does not certify byte-for-byte conformance of the deployed beacon to the draft."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    },
+    {
+      "catalogId": "CL18904",
+      "catalogRowAtCheck": 43937,
+      "doi": "10.17487/RFC8017",
+      "crossrefDoi": "10.17487/rfc8017",
+      "title": "PKCS #1: RSA Cryptography Specifications Version 2.2",
+      "authors": [
+        "B. Kaliski",
+        "J. Jonsson",
+        "A. Rusch"
+      ],
+      "editors": [
+        "K. Moriarty"
+      ],
+      "year": 2016,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc8017",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8017"
+    },
+    {
+      "catalogId": "CL18903",
+      "catalogRowAtCheck": 43936,
+      "doi": "10.17487/RFC9380",
+      "crossrefDoi": "10.17487/rfc9380",
+      "title": "Hashing to Elliptic Curves",
+      "authors": [
+        "A. Faz-Hernandez",
+        "S. Scott",
+        "N. Sullivan",
+        "R. S. Wahby",
+        "C. A. Wood"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9380",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380"
+    }
+  ]
+}

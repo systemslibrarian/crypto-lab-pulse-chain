@@ -120,3 +120,16 @@ A BLS12-381 pairing in pure JavaScript takes tens of milliseconds, and Act 5 com
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Beacon format draft.** John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019. [doi:10.6028/NIST.IR.8213-draft](https://doi.org/10.6028/NIST.IR.8213-draft). Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes.
+- **SHA-256 and SHA-512.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-256 and SHA-512 digests used by the beacon checks.
+- **RSA signature encoding.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier.
+- **drand hash-to-curve.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI, edition and byline metadata, including the NISTIR draft’s Crossref discrepancies. Existing deployment findings and their review dates are unchanged.
