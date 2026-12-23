@@ -181,16 +181,36 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Draft and standards for the formats and verification operations used in the exhibits.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Beacon format draft.</strong> John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019. <a href="https://doi.org/10.6028/NIST.IR.8213-draft" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8213-draft</a>. Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes.</li>
-      <li role="listitem"><strong>SHA-256 and SHA-512.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines the SHA-256 and SHA-512 digests used by the beacon checks.</li>
-      <li role="listitem"><strong>RSA signature encoding.</strong> K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC8017" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8017</a>. Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier.</li>
-      <li role="listitem"><strong>drand hash-to-curve.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9380" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9380</a>. Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.</li>
+      <li><strong>Beacon format draft.</strong> John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019. <a href="https://doi.org/10.6028/NIST.IR.8213-draft" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8213-draft</a>. Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes.</li>
+      <li><strong>SHA-256 and SHA-512.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines the SHA-256 and SHA-512 digests used by the beacon checks.</li>
+      <li><strong>RSA signature encoding.</strong> K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC8017" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8017</a>. Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier.</li>
+      <li><strong>Original BLS signatures.</strong> Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001. <a href="https://doi.org/10.1007/3-540-45682-1_30" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45682-1_30</a>. The paper that introduced BLS short signatures from a pairing. Every drand round in Act 5 and the group signature of Act 6 is a BLS signature on the BLS12-381 curve, checked with a pairing equation.</li>
+      <li><strong>drand hash-to-curve.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9380" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9380</a>. Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.</li>
+      <li><strong>Threshold BLS under adaptive corruption.</strong> Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022. <a href="https://doi.org/10.1145/3548606.3560656" target="_blank" rel="noopener noreferrer">doi:10.1145/3548606.3560656</a>. Explains why unique threshold signatures suit distributed coin flipping, and proves Boldyreva’s threshold BLS scheme unforgeable against t adaptive corruptions given a distributed key generation with a property it defines. Act 6 shows the uniqueness with a trusted dealer in place of that key generation.</li>
+      <li><strong>Manipulating a randomness beacon.</strong> Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. <a href="https://doi.org/10.1145/3719027.3744852" target="_blank" rel="noopener noreferrer">doi:10.1145/3719027.3744852</a>. Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse.</li>
+      <li><strong>Survey of public randomness.</strong> Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&amp;P) 2024, pp. 216–234, 2024. <a href="https://doi.org/10.1109/eurosp60621.2024.00020" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp60621.2024.00020</a>. Systematizes protocols that generate public randomness in a distributed way, with a focus on the cryptographic tools that make the output publicly verifiable. Wider context for the closing comparison of a single-operator beacon with a threshold one.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-beacon-lock/">Beacon Lock</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-icy-dvrf/">Icy DVRF</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dkg-gate/">DKG Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vrf-gate/">VRF Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/">Pairing Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
     <footer class="scripture-footer">
       <p>

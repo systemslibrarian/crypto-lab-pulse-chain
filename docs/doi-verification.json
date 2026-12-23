@@ -85,6 +85,74 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc9380",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380"
+    },
+    {
+      "doi": "10.1007/3-540-45682-1_30",
+      "title": "Short Signatures from the Weil Pairing",
+      "authors": [
+        "Dan Boneh",
+        "Ben Lynn",
+        "Hovav Shacham"
+      ],
+      "year": 2001,
+      "venue": "Advances in Cryptology — ASIACRYPT 2001",
+      "pages": "514–532",
+      "catalogId": "CL15810",
+      "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45682-1_30",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL15810. OpenAlex has no abstract, so the note keeps to the title and to the lab's own Act 5 and Act 6. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1145/3548606.3560656",
+      "title": "On the Adaptive Security of the Threshold BLS Signature Scheme",
+      "authors": [
+        "Renas Bacho",
+        "Julian Loss"
+      ],
+      "year": 2022,
+      "venue": "Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "193–207",
+      "catalogId": "CL4191",
+      "citation": "Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3548606.3560656",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL4191. The note follows the OpenAlex abstract. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1145/3719027.3744852",
+      "title": "Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon",
+      "authors": [
+        "Ábel Nagy",
+        "János Tapolcai",
+        "István András Seres",
+        "Bence Ladóczki"
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "873–887",
+      "catalogId": "CL10529",
+      "citation": "Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3719027.3744852",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL10529 (OpenAlex's raw author name is Ábel Nagy; its disambiguated display name reads András Nagy). The note follows the OpenAlex abstract. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1109/eurosp60621.2024.00020",
+      "title": "SoK: Public Randomness",
+      "authors": [
+        "Alireza Kavousi",
+        "Zhipeng Wang",
+        "Philipp Jovanovic"
+      ],
+      "year": 2024,
+      "venue": "2024 IEEE 9th European Symposium on Security and Privacy (EuroS&P)",
+      "pages": "216–234",
+      "catalogId": "CL3020",
+      "citation": "Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&P) 2024, pp. 216–234, 2024.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp60621.2024.00020",
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row CL3020. The catalog year 2023 is the ePrint year (2023/1121); the EuroS&P 2024 paper is the published version and OpenAlex gives 2024. The note follows the OpenAlex abstract. Bibliographic identity only."
     }
   ]
 }

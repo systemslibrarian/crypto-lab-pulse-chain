@@ -88,13 +88,6 @@ node scripts/live-check.mjs       # ask the live beacons whether the pinned fact
 
 The Playwright preview runs on port **4717**. If your machine's pre-installed Chromium differs from the pinned Playwright build, set `PW_CHROMIUM=/path/to/chrome`; CI never sets it.
 
-## Related Demos
-
-- [crypto-lab-beacon-lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/): timelock encryption to a future drand quicknet round.
-- [crypto-lab-icy-dvrf](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/): the same four-property split for a distributed VRF.
-- [crypto-lab-dkg-gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/): distributed key generation, which replaces Act 6's trusted dealer.
-- [crypto-lab-vrf-gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/): verifiable random functions.
-
 ## Build & Verify
 
 | Suite | Count | What it checks |
@@ -125,11 +118,30 @@ A BLS12-381 pairing in pure JavaScript takes tens of milliseconds, and Act 5 com
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Beacon format draft.** John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019. [doi:10.6028/NIST.IR.8213-draft](https://doi.org/10.6028/NIST.IR.8213-draft). Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes.
 - **SHA-256 and SHA-512.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-256 and SHA-512 digests used by the beacon checks.
 - **RSA signature encoding.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier.
+- **Original BLS signatures.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The paper that introduced BLS short signatures from a pairing. Every drand round in Act 5 and the group signature of Act 6 is a BLS signature on the BLS12-381 curve, checked with a pairing equation.
 - **drand hash-to-curve.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.
+- **Threshold BLS under adaptive corruption.** Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022. [doi:10.1145/3548606.3560656](https://doi.org/10.1145/3548606.3560656). Explains why unique threshold signatures suit distributed coin flipping, and proves Boldyreva’s threshold BLS scheme unforgeable against t adaptive corruptions given a distributed key generation with a property it defines. Act 6 shows the uniqueness with a trusted dealer in place of that key generation.
+- **Manipulating a randomness beacon.** Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. [doi:10.1145/3719027.3744852](https://doi.org/10.1145/3719027.3744852). Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse.
+- **Survey of public randomness.** Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&P) 2024, pp. 216–234, 2024. [doi:10.1109/eurosp60621.2024.00020](https://doi.org/10.1109/eurosp60621.2024.00020). Systematizes protocols that generate public randomness in a distributed way, with a focus on the cryptographic tools that make the output publicly verifiable. Wider context for the closing comparison of a single-operator beacon with a threshold one.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI, edition and byline metadata, including the NISTIR draft’s Crossref discrepancies. Existing deployment findings and their review dates are unchanged.
+The page and this list share `src/reading.json`, and the related demos below share `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI, edition and byline metadata, including the NISTIR draft’s Crossref discrepancies. Existing deployment findings and their review dates are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/)
+- [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/)
+- [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/)
+- [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/)
+- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+
+<!-- END GENERATED RELATED DEMOS -->
