@@ -10,12 +10,15 @@ import { mountAct5 } from './ui/act5'
 import { mountAct6 } from './ui/act6'
 import { mountProperties } from './ui/properties'
 import { mountScope } from './ui/scope'
+import { watchExhibitStrip } from './ui/strip'
 
 /**
  * Story order: the plain-language intro, then the 90-second guided experiment
  * (verify → break → everything passes → threshold contrast), then the six
  * acts as the expert route — with the live deployment finding beside Act 4 —
- * and the property comparison as the ending. Scope last.
+ * and the property comparison as the ending. Scope last. The exhibit strip
+ * above them (index.html) links each one; watchExhibitStrip underlines the
+ * one being read.
  */
 const host = document.getElementById('exhibits')
 if (host) {
@@ -33,4 +36,5 @@ if (host) {
     mountScope(host)
     host.setAttribute('data-ready', 'true')
   })
+  watchExhibitStrip()
 }
