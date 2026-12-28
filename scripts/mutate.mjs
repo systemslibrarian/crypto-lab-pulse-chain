@@ -25,6 +25,7 @@
 import { execSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { stripVTControlCharacters } from 'node:util'
 
 const MUTATIONS = [
   {
@@ -161,9 +162,11 @@ const only = process.argv.slice(2)
 const selected = only.length ? MUTATIONS.filter((m) => only.includes(m.id)) : MUTATIONS
 const env = { ...process.env, CI: '1' }
 
+// Vitest colours its summary even through a pipe, and the colour codes sit between
+// "Tests" and the count. Strip them here, before anything parses the output.
 function sh(cmd) {
   const r = spawnSync(cmd, { shell: true, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-  return { ok: r.status === 0, out: (r.stdout ?? '') + (r.stderr ?? '') }
+  return { ok: r.status === 0, out: stripVTControlCharacters((r.stdout ?? '') + (r.stderr ?? '')) }
 }
 
 function bundleHash() {
